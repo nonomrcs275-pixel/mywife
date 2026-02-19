@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour toi ❤️</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9acb,#ff4da6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:400px;
+}
+
+h1{
+    font-size:28px;
+}
+
+button{
+    border:none;
+    padding:15px 30px;
+    font-size:20px;
+    border-radius:50px;
+    margin:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:white;
+    color:#ff2e88;
+}
+
+#noBtn{
+    background:#ff2e88;
+    color:white;
+}
+
+.hidden{
+    display:none;
+}
+
+.hack{
+    background:black;
+    color:red;
+    font-family:monospace;
+    padding:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="questionBox">
+    <h1 id="question">Tu m'aimes ? 💖</h1>
+    <button id="yesBtn">Oui</button>
+    <button id="noBtn">Non 😢</button>
+</div>
+
+<div class="container hidden" id="hackScreen">
+    <div class="hack">
+        <h2>SYSTÈME COMPROMIS</h2>
+        <p>Connexion aux sentiments...</p>
+        <p id="progress">Hack progress: 0%</p>
+    </div>
+</div>
+
+<div class="container hidden" id="finalMessage">
+    <h1>Félicitations ma FEMMME ❤️</h1>
+    <p>Tu me rends tellement heureux 😍</p>
+</div>
+
+<script>
+let questions = [
+"Vraiment ? 😏",
+"Tu es sûre ? 😌",
+"Vraiment vraiment sûre ? 😳",
+"Dernière chance... 😅"
+];
+
+let index = 0;
+let yesSize = 20;
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const question = document.getElementById("question");
+const hackScreen = document.getElementById("hackScreen");
+const questionBox = document.getElementById("questionBox");
+const finalMessage = document.getElementById("finalMessage");
+
+yesBtn.addEventListener("click", () => {
+    if(index < questions.length){
+        question.textContent = questions[index];
+        index++;
+        yesSize += 10;
+        yesBtn.style.fontSize = yesSize + "px";
+    } else {
+        startHack();
+    }
+});
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random()*80 + "%";
+    noBtn.style.left = Math.random()*80 + "%";
+});
+
+function startHack(){
+    questionBox.classList.add("hidden");
+    hackScreen.classList.remove("hidden");
+
+    let progress = 0;
+    let interval = setInterval(() => {
+        progress += 10;
+        document.getElementById("progress").textContent = "Hack progress: " + progress + "%";
+        if(progress >= 100){
+            clearInterval(interval);
+            setTimeout(()=>{
+                hackScreen.classList.add("hidden");
+                finalMessage.classList.remove("hidden");
+            },1000);
+        }
+    },300);
+}
+</script>
+
+</body>
+</html>
